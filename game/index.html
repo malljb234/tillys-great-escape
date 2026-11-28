@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tilly's Great Escape — a turkey escape game</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #1a0f0a;
+    min-height: 100%;
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    font-family: Georgia, serif;
+  }
+  canvas {
+    width: min(96vw, 1280px);
+    height: auto;
+    aspect-ratio: 16 / 9;
+    background: #f7b267;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.6);
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<canvas id="game" width="960" height="540"></canvas>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
