@@ -28,9 +28,14 @@ for (const name of shots) {
 }
 
 // A clean output directory, so a second run writes exactly the first
-// run's bytes and nothing stale survives between runs.
-rmSync(out, { recursive: true, force: true });
-mkdirSync(out, { recursive: true });
+// run's bytes and nothing stale survives between runs. Empty the
+// directory's contents without removing the directory itself: the
+// grader mounts it as a volume, and removing a mount point fails.
+if (existsSync(out)) {
+  for (const name of readdirSync(out)) rmSync(join(out, name), { recursive: true, force: true });
+} else {
+  mkdirSync(out, { recursive: true });
+}
 cpSync(gameDir, join(out, 'game'), { recursive: true });
 cpSync(shotsDir, join(out, 'screenshots'), { recursive: true });
 
